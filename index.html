@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickServe | Online Ordering</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      color: #1f2937;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 25px 10%;
+    }
+    header h1 { margin: 0; }
+    header p { color: #cbd5e1; }
+    main { max-width: 900px; margin: 30px auto; padding: 20px; }
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .card h2 { margin-top: 0; }
+    button {
+      background: #2563eb;
+      color: white;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #cart {
+      background: white;
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 12px;
+    }
+    #cart p { font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>QuickServe</h1>
+    <p>Simple Online Food Ordering System</p>
+  </header>
+
+  <main>
+    <h2>Our Menu</h2>
+
+    <div class="menu">
+      <div class="card">
+        <h2>Burger</h2>
+        <p>₱120</p>
+        <button onclick="addToCart(120)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <h2>Pizza</h2>
+        <p>₱250</p>
+        <button onclick="addToCart(250)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <h2>Fries</h2>
+        <p>₱80</p>
+        <button onclick="addToCart(80)">Add to Cart</button>
+      </div>
+    </div>
+
+    <div id="cart">
+      <h2>Your Cart</h2>
+      <p>Total: ₱<span id="total">0</span></p>
+      <button onclick="checkout()">Place Order</button>
+      <p id="message"></p>
+    </div>
+  </main>
+
+  <script>
+    let total = 0;
+
+    function addToCart(price) {
+      total += price;
+      document.getElementById("total").textContent = total;
+    }
+
+    function checkout() {
+      if (total <= 0) {
+        document.getElementById("message").textContent =
+          "Please add an item first!";
+        return;
+      }
+
+      document.getElementById("message").textContent =
+        "Order placed successfully!";
+      total = 0;
+      document.getElementById("total").textContent = total;
+    }
+  </script>
+
+</body>
+</html>
