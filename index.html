@@ -89,16 +89,22 @@
     </div>
   </main>
 
+  <script src="order.js"></script>
+
   <script>
-    let total = 0;
+    let items = [];
 
     function addToCart(price) {
-      total += price;
+      items.push(price);
+      const total = calculateTotal(items);
       document.getElementById("total").textContent = total;
+      document.getElementById("message").textContent = "";
     }
 
     function checkout() {
-      if (total <= 0) {
+      const total = calculateTotal(items);
+
+      if (!isValidOrder(total)) {
         document.getElementById("message").textContent =
           "Please add an item first!";
         return;
@@ -106,8 +112,9 @@
 
       document.getElementById("message").textContent =
         "Order placed successfully!";
-      total = 0;
-      document.getElementById("total").textContent = total;
+
+      items = [];
+      document.getElementById("total").textContent = 0;
     }
   </script>
 
