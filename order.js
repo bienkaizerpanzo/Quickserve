@@ -7,7 +7,13 @@ function isValidOrder(total) {
   return total > 0;
 }
 
-// Allow both the website and automated tests to use these functions.
+// Make functions available to the website
+if (typeof window !== "undefined") {
+  window.calculateTotal = calculateTotal;
+  window.isValidOrder = isValidOrder;
+}
+
+// Make functions available to automated tests
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { calculateTotal, isValidOrder };
 }
